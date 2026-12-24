@@ -103,6 +103,12 @@
                 <div class="list__label">{{ $t('label.description') }}</div>
                 <div>{{ element.reason }}</div>
               </div>
+              <div class="list__col" v-if="element.tags && element.tags.length > 0">
+                <div class="list__label">{{ $t('label.tags') }}</div>
+                <div>
+                  <a-tag v-for="(tag, index) in element.tags" :key="index">{{ tag.key + '=' + tag.value }}</a-tag>
+                </div>
+              </div>
             </div>
             <div class="list__actions">
               <tooltip-button
@@ -137,7 +143,7 @@
       :footer="null"
       :closable="true"
       :maskClosable="false"
-      @cancel="tagsModalVisible = false">
+      @cancel="closeTagsModal">
       <a-spin v-if="tagsLoading"></a-spin>
 
       <div v-else>
@@ -175,7 +181,7 @@
           </div>
         </div>
 
-        <a-button class="add-tags-done" @click="tagsModalVisible = false" type="primary">{{ $t('label.ok') }}</a-button>
+        <a-button class="add-tags-done" @click="closeTagsModal" type="primary">{{ $t('label.ok') }}</a-button>
       </div>
 
     </a-modal>
@@ -492,6 +498,10 @@ export default {
       }).catch(error => {
         this.$notifyError(error)
       })
+    },
+    closeTagsModal () {
+      this.tagsModalVisible = false
+      this.fetchData()
     },
     openTagsModal (acl) {
       this.initForm()
